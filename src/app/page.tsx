@@ -1,65 +1,135 @@
 import Image from "next/image";
+import Link from "next/link";
+import { galleryImages } from "@/lib/gallery";
+import MasonryGrid from "@/components/MasonryGrid";
+import SectionHeading from "@/components/SectionHeading";
+import PlaceCard from "@/components/PlaceCard";
+import FadeIn from "@/components/FadeIn";
 
 export default function Home() {
+  const previewImages = galleryImages.slice(0, 8);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/images/hero.webp"
+          alt="Wildlife at Bannerghatta National Park"
+          fill
           priority
+          sizes="100vw"
+          className="object-cover"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-bg" />
+        <div className="relative z-10 text-center px-6 max-w-3xl">
+          <FadeIn delay={0.2}>
+            <p className="text-xs tracking-[0.4em] uppercase text-accent mb-6">
+              Wildlife &amp; Nature Photography
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.4}>
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-text-primary mb-6 leading-tight">
+              Jeevam
+            </h1>
+          </FadeIn>
+          <FadeIn delay={0.6}>
+            <p className="text-text-secondary text-lg md:text-xl mb-10 leading-relaxed">
+              Where nature speaks through the lens. From the wildlife of
+              Bannerghatta to the farming fields of Saidapur. Moments captured
+              in light and silence.
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.8}>
+            <Link
+              href="/gallery"
+              className="inline-block border border-accent text-accent px-8 py-3 text-sm tracking-widest uppercase hover:bg-accent hover:text-bg transition-all duration-500"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Explore the Wild
+            </Link>
+          </FadeIn>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        {/* Scroll indicator */}
+        <FadeIn delay={1.2} className="absolute bottom-8 left-1/2 -translate-x-1/2">
+          <div className="w-px h-16 bg-gradient-to-b from-transparent to-accent/50" />
+        </FadeIn>
+      </section>
+
+      {/* Places Section */}
+      <section className="py-24 md:py-32 px-6">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            label="Places"
+            title="Where I&rsquo;ve Been"
+            subtitle="The places that shaped these photographs. Each one a world of its own."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <PlaceCard
+              image="/images/gallery/Tiger-main.webp"
+              title="Bannerghatta National Park"
+              subtitle="Bangalore, Karnataka"
+              description="Home to tigers, elephants, lions, and a rich diversity of wildlife. All my animal photographs come from here."
+              href="/places/bannerghatta"
+              index={0}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <PlaceCard
+              image="/images/saidapur/farming/PaddyInHands1.webp"
+              title="Saidapur"
+              subtitle="Karimnagar, Telangana"
+              description="My village. Wheat and rice fields, farmers at work, cows grazing, and the quiet rhythms of rural Telangana."
+              href="/village"
+              index={1}
+            />
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Gallery Preview */}
+      <section className="py-24 md:py-32 px-6 bg-bg-secondary">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            label="Gallery"
+            title="Through the Lens"
+            subtitle="A selection of moments frozen in time. Each frame a fragment of a larger story."
+          />
+          <MasonryGrid images={previewImages} columns={4} />
+          <FadeIn className="text-center mt-16">
+            <Link
+              href="/gallery"
+              className="inline-block border border-accent text-accent px-8 py-3 text-sm tracking-widest uppercase hover:bg-accent hover:text-bg transition-all duration-500"
+            >
+              Full Gallery
+            </Link>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* About Preview */}
+      <section className="py-24 md:py-32 px-6">
+        <div className="mx-auto max-w-4xl text-center">
+          <FadeIn>
+            <p className="text-xs tracking-[0.3em] uppercase text-accent mb-6">
+              About
+            </p>
+            <h2 className="font-serif text-4xl md:text-5xl text-text-primary mb-8">
+              The Story Behind the Lens
+            </h2>
+            <p className="text-text-secondary text-lg leading-relaxed mb-6">
+              Jeevam is a personal photography project, born from visits to
+              Bannerghatta National Park and the farming fields of my village,
+              Saidapur. Every photograph is an attempt to capture the beauty and
+              quiet dignity of the natural world.
+            </p>
+            <Link
+              href="/about"
+              className="text-sm tracking-widest uppercase text-accent hover:text-accent-light transition-colors duration-300"
+            >
+              Read More
+            </Link>
+          </FadeIn>
+        </div>
+      </section>
+    </>
   );
 }
